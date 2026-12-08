@@ -3,3 +3,5 @@ venv/
 
 # Don't track Python's temporary files
 __pycache__/
+# Don't upload the raw data files
+data/
