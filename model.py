@@ -9,7 +9,8 @@ df = pd.read_csv("data/wa_suburbs_2021_clean.csv")
 # ---------- Exclude likely subsidised towns ----------
 # Rent under 10% of income is far below normal (most suburbs are 17-22%),
 # which usually means company or social housing, not a normal rental market
-subsidised = df["rent_to_income_pct"] < 10
+# Subsidised = rent is a tiny share of income AND the rent itself is low
+subsidised = (df["rent_to_income_pct"] < 10) & (df["median_rent_weekly"] < 300)
 print("Excluded from the model:", df[subsidised]["suburb"].tolist())
 model_df = df[~subsidised]
 print("Suburbs used for the model:", len(model_df))
@@ -39,3 +40,24 @@ print("\n--- What the model learned ---")
 print("Starting value (intercept):", round(model.intercept_, 1))
 for feature, coef in zip(features, model.coef_):
     print(feature, ":", round(coef, 3))
+
+    # ---------- Compare predicted vs actual rent for every suburb ----------
+model_df = model_df.copy()   # fresh copy
+
+# Predict rent for ALL suburbs using the trained model
+model_df["predicted_rent"] = model.predict(model_df[features]).round(0)
+
+# Residual = actual - predicted
+model_df["difference"] = model_df["median_rent_weekly"] - model_df["predicted_rent"]
+
+columns_to_show = ["suburb", "median_rent_weekly", "predicted_rent", "difference"]
+
+print("\n--- Pricier than expected (actual rent ABOVE prediction) ---")
+print(model_df.nlargest(10, "difference")[columns_to_show]) 
+
+print("\n--- Cheaper than expected (actual rent BELOW prediction) ---")
+print(model_df.nsmallest(10, "difference")[columns_to_show])
+
+# Save the results so the web app can use them later
+model_df.to_csv("data/wa_suburbs_2021_model.csv", index=False)
+print("\nSaved model results to data/wa_suburbs_2021_model.csv")
