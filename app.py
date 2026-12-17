@@ -49,3 +49,22 @@ left.dataframe(df.nlargest(10, "difference")[show_cols], hide_index=True)
 
 right.subheader("Cheaper than expected")
 right.dataframe(df.nsmallest(10, "difference")[show_cols], hide_index=True)
+
+st.header("What can you afford?")
+
+income = st.number_input("Your household's weekly income ($)",
+                         min_value=0, value=1500, step=50)
+
+max_pct = st.slider("Most you want to spend on rent (% of income)",
+                    min_value=10, max_value=50, value=30)
+
+budget = income * max_pct / 100
+st.write(f"Your rent budget: **${budget:.0f} per week**")
+
+affordable = df[df["median_rent_weekly"] <= budget]
+st.write(f"**{len(affordable)}** of {len(df)} suburbs have a median rent within your budget.")
+
+st.dataframe(
+    affordable.sort_values("median_rent_weekly", ascending=False)[["suburb", "median_rent_weekly"]],
+    hide_index=True
+)
