@@ -4,4 +4,5 @@ venv/
 # Don't track Python's temporary files
 __pycache__/
 # Don't upload the raw data files
-data/
+data/*
+!data/wa_suburbs_2021_model.csv
