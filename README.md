@@ -3,7 +3,7 @@
 An interactive web app that explores weekly rents and rent affordability across Western Australian suburbs, and uses a machine learning model to find suburbs that are more or less expensive than their profile suggests.
 
 **Live app:** https://perth-housing-tracker-tt348hgscqh8fkd32xaslo.streamlit.app/
-
+![App screenshot](app_screenshot.png)
 Built with Python, pandas, scikit-learn and Streamlit, using public data from the ABS 2021 Census.
 
 ---
@@ -18,6 +18,7 @@ Built with Python, pandas, scikit-learn and Streamlit, using public data from th
 ## Key findings
 
 - **Most expensive:** Perth's western coastal and riverside suburbs lead, with Dalkeith ($802/week) and City Beach ($750/week) at the top.
+- **Pricier than expected:** Gwelup, Brigadoon and City Beach have the highest price different than expected
 - **Cheapest:** Pilbara mining towns such as Paraburdoo, Tom Price and Newman show very low rents, which reflects company-subsidised housing rather than a normal rental market.
 - **Least affordable:** South West coastal towns such as Busselton, Augusta and Mandurah have the highest rent-to-income ratios (over 30%). Many residents are retirees on lower incomes, which pulls the median household income down.
 - Mortgage repayments (correlation 0.74) and household income (0.60) are the strongest predictors of rent; median age has almost no relationship (0.03).
