@@ -57,6 +57,17 @@ ABS Census files → build_dataset.py → clean CSV → model.py → model CSV �
 
 The model explains about 64% of the variation in rent between suburbs using only three features.
 
+### Linear regression vs Random Forest
+
+I also trained a Random Forest (200 trees) on the same train/test split:
+
+| Model | Average error | R² |
+|---|---|---|
+| Linear regression | $33.30/week | 0.64 |
+| Random Forest | $33.50/week | 0.63 |
+
+Both models performed almost identically, so the app uses linear regression because it is simpler and easier to explain. This suggests that improving accuracy needs better features (such as location or dwelling type) rather than a more complex model.
+
 ## Limitations
 
 - **The data is from 2021.** All rents are 2021 Census medians, and current rents are higher. The app labels this clearly.
